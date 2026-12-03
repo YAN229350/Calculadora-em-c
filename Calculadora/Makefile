@@ -1,12 +1,22 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11
-ARQUIVOS = Main.c
-PROGRAMA = programa
 
-all: $(PROGRAMA)
+TARGET = calculadora.exe
+SOURCES = main.c operacoes.c
+OBJECTS = $(SOURCES:.c=.o)
 
-$(PROGRAMA): $(ARQUIVOS)
-	$(CC) $(CFLAGS) $(ARQUIVOS) -o $(PROGRAMA)
+all: $(TARGET)
+
+$(TARGET): $(OBJECTS)
+	$(CC) $(CFLAGS) $(OBJECTS) -o $(TARGET)
+
+%.o: %.c
+	$(CC) $(CFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(PROGRAMA)
+	rm -f $(OBJECTS) $(TARGET)
+
+run: $(TARGET)
+	./$(TARGET)
+
+.PHONY: all clean run
