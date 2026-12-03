@@ -1,13 +1,12 @@
-
 # 🖥️ Calculadora em C
 
-Uma calculadora desenvolvida em **linguagem C**, com foco na aplicação de conceitos fundamentais de programação, organização de código e modularização.
+Uma calculadora desenvolvida em **linguagem C**, com foco na aplicação de conceitos fundamentais de programação, modularização e organização de código.
 
-O projeto implementa um sistema de operações matemáticas por meio de uma interface interativa no terminal, permitindo ao usuário realizar cálculos de maneira simples e organizada.
+O projeto apresenta uma interface interativa no terminal, permitindo realizar operações matemáticas de maneira simples e organizada.
 
 ## ⚙️ Funcionalidades
 
-- ➕ **Adição:** realiza a soma de dois números.
+- ➕ **Adição:** soma dois números.
 - ➖ **Subtração:** calcula a diferença entre dois valores.
 - ✖️ **Multiplicação:** multiplica dois números.
 - ➗ **Divisão:** realiza divisões com tratamento para divisão por zero.
@@ -16,55 +15,87 @@ O projeto implementa um sistema de operações matemáticas por meio de uma inte
 
 ## 🧩 Estrutura do projeto
 
-O código foi organizado em diferentes arquivos para facilitar a manutenção e a compreensão:
-
 ```text
 Calculadora/
 ├── main.c
 ├── operacoes.c
 ├── operacoes.h
+├── Makefile
 └── README.md
 ```
 
-- `main.c`: contém a função principal e o fluxo de execução do programa.
-- `operacoes.c`: implementa as funções responsáveis pelos cálculos matemáticos.
-- `operacoes.h`: contém os protótipos das funções e permite a integração entre os arquivos.
+| Arquivo | Descrição |
+|---|---|
+| `main.c` | Contém a função principal e o fluxo de execução. |
+| `operacoes.c` | Implementa as funções matemáticas. |
+| `operacoes.h` | Declara os protótipos das funções. |
+| `Makefile` | Automatiza o processo de compilação. |
+| `README.md` | Documentação do projeto. |
 
 ## 🛠️ Tecnologias utilizadas
 
-- Linguagem C
-- GCC (GNU Compiler Collection)
-- MSYS2 UCRT64
-- Git e GitHub
+- **Linguagem:** C
+- **Compilador:** GCC
+- **Automação:** GNU Make
+- **Ambiente de desenvolvimento:** MSYS2 UCRT64
+- **Versionamento:** Git e GitHub
 
 ## 🚀 Compilação e execução
 
-Para compilar o projeto utilizando GCC:
+### Pré-requisitos
+
+- GCC instalado.
+- GNU Make instalado.
+
+### Compilação com GCC
+
+Caso queira compilar manualmente:
 
 ```bash
-gcc -Wall -Wextra main.c operacoes.c -o calculadora.exe
+gcc -Wall -Wextra -std=c11 main.c operacoes.c -o calculadora.exe
 ```
 
-Para executar:
+### Compilação com Makefile
+
+O projeto possui um Makefile que automatiza a compilação.
+
+| Comando | Descrição |
+|---|---|
+| `make` | Compila o projeto. |
+| `make all` | Executa a compilação padrão. |
+| `make run` | Compila e executa a calculadora. |
+| `make clean` | Remove os arquivos gerados durante a compilação. |
+
+Para executar diretamente:
 
 ```bash
 ./calculadora.exe
 ```
 
-## 🎯 Objetivo do projeto
+## 📚 Conceitos aplicados
 
-Este projeto foi desenvolvido como parte do meu processo de aprendizado em programação C, colocando em prática conceitos como:
+Durante o desenvolvimento, foram trabalhados conceitos fundamentais da linguagem C:
 
 - Funções e modularização.
 - Ponteiros e passagem de parâmetros por referência.
-- Estruturas condicionais.
-- Estruturas de repetição.
-- Organização e reutilização de código.
+- Estruturas condicionais (`if` e `switch`).
+- Estruturas de repetição (`do while`).
+- Organização de código em arquivos `.c` e `.h`.
+- Compilação e vinculação de múltiplos arquivos.
+- Automação de tarefas com Makefile.
+
+## 🎯 Objetivo do projeto
+
+Este projeto foi desenvolvido como parte do meu processo de aprendizado em programação C, com o objetivo de transformar conhecimentos teóricos em uma aplicação funcional.
+
+A calculadora também serve como base para explorar conceitos mais avançados de programação e desenvolver projetos progressivamente mais complexos.
 
 ## 📌 Status
 
-Projeto funcional, com possibilidade de futuras melhorias e implementação de novos recursos.
+**Funcional e em desenvolvimento.**
+
+Novas funcionalidades e melhorias poderão ser adicionadas futuramente.
 
 ---
 
-**Desenvolvido como projeto de aprendizado em linguagem C.**
+**Desenvolvido em C como projeto de aprendizado e prática de programação.**
