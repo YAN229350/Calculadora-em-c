@@ -1,27 +1,14 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <windows.h>
+#include "operacoes.h"
 
-
-float soma(float a, float b){
-return  a + b;
+void voltar(int* op) {
+    printf("\n\nOpção 1 (Voltar)");
+    printf("\n\nOpção: ");
+    scanf("%d", op);
 }
 
-float subtrair(float a, float b){
-return  a - b;
-}
-
-float multiplicacao(float a, float b){
-return  a * b;
-}
-
-float divisao(float a, float b){
-return  a / b ;
-}
-
-float porcentagem(float a, float b){
-return (a * b) /100;
-}
 
 int main(){
 
@@ -30,13 +17,14 @@ SetConsoleCP(CP_UTF8);
 HANDLE console = GetStdHandle(STD_OUTPUT_HANDLE);
 
 
-float a, b, resultado;
+float a, b, resultado = 0.0f;
 int escolha;
 int tabuada1;
 int tabuada2;
 int opcao; //essa variável serve apenas pro while
 
 do {
+
         system("cls");
     printf("  ██████╗  ████╗  ██╗        ██████╗██╗   ██╗██╗        ████╗  ██████╗    ████╗  ██████╗    ████╗  \n");
     printf("██╔═════╝██╔═══██╗██║      ██╔═════╝██║   ██║██║      ██╔═══██╗██╔═══██╗██╔═══██╗██╔═══██╗██╔═══██╗\n");
@@ -46,52 +34,63 @@ do {
     printf("  ╚═════╝╚═╝   ╚═╝╚═══════╝  ╚═════╝  ╚═══╝  ╚═══════╝╚═╝   ╚═╝╚═════╝    ╚═══╝  ╚═╝   ╚═╝╚═╝   ╚═╝\n");
     printf("---------------------------------------------------------------------------------------------------\n");
 
-printf("Digite o primeiro numero: ");
-scanf("%f", &a);
-printf("Digite o segundo numero: ");
-scanf("%f", &b);
+
 printf("--------------------------\n");
 printf("\nSistema de operações\n");
 printf("\nOpção 1 (Adição +)");
 printf("\nOpção 2 (Subtração -)");
 printf("\nOpção 3 (Multiplicação *)");
 printf("\nOpção 4 (Divisão /)");
-printf("\nOpção 5 (Porcentagem %)");
+printf("\nOpção 5 (Porcentagem %%)");
+printf("\nOpção 6 (Sair)");
 printf("\n-----------------------\n");
-printf("\nEscolha de operação:\n ");
+printf("\n\nEscolha de operação: ");
 scanf("%d", &escolha);
+resultado = 0.0f;
 
+// if caso for 6 incerra o programa
+if(escolha == 6){
+    return 0;
+}
+
+system("cls");
 switch(escolha){
 case 1:
-    system("cls");
-  resultado = soma(a, b);
+  printf("\n========== ADIÇÃO ==========\n");
+
+mensagem_numeros(&a, &b);
+ soma(a, b, &resultado);
     getchar();
     break;
 
 
 
     case 2:
-        system("cls");
- resultado = subtrair(a, b);
+    printf("\n========== SUBTRAÇÃO ==========\n");
+        mensagem_numeros(&a, &b);
+    subtrair(a, b, &resultado);
     getchar();
     break;
 
 
     case 3:
-        system("cls");
-   resultado = multiplicacao(a, b);
+          printf("\n========== MULTIPLICAÇÃO ==========\n");
+        mensagem_numeros(&a, &b);
+   multiplicacao(a, b, &resultado);
     getchar();
     break;
 
 
     case 4:
-        system("cls");
+          printf("\n========== DIVISÃO ==========\n");
+         mensagem_numeros(&a, &b);
           if (b == 0) {
         SetConsoleTextAttribute(console, 12);
         printf("\nErro: nao e possivel dividir por zero!\n");
         SetConsoleTextAttribute(console, 15);
     } else {
-        resultado = divisao(a, b);
+
+        divisao(a, b, &resultado);
     }
     break;
 
@@ -100,8 +99,9 @@ case 1:
 
     case 5:
 
-        system("cls");
-      resultado = porcentagem(a, b);
+          printf("\n========== PORCENTAGEM ==========\n");
+        mensagem_numeros(&a, &b);
+      porcentagem(a, b, &resultado);
 
         break;
 
